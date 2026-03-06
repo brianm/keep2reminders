@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keep2reminders"
+version = "0.1.0"
+description = "Bidirectional sync between Google Keep checklists and Apple Reminders"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "gkeepapi>=0.16.0",
+    "gpsoauth>=1.0.0",
+    "pycryptodome>=3.0",
+    "requests>=2.0",
+]
+
+[project.scripts]
+keep2reminders = "keep2reminders.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["keep2reminders"]
